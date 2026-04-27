@@ -1,0 +1,15 @@
+managed implementation in class ZBP_I_StoreAcknowledgement unique;
+strict ( 2 );
+define behavior for ZI_StoreAcknowledgement alias StoreAck
+lock master
+authorization master ( instance )
+etag master PostingDate
+{
+  update;
+  field ( readonly ) MaterialDocument, MaterialDocumentYear, MaterialDocumentItem, MaterialDocumentHeaderText, DocumentDate, PostingDate, Plant, GoodsMovementType, Material, MaterialDescription, ReceiptQuantity, EntryUnit, PurchaseOrder, PurchaseOrderItem, Supplier, IsReversedGoodsMovement, ReversedMaterialDocument;
+  field ( mandatory : create ) ActualReceiptQuantity;
+  action ( features : instance ) UpdateHeaderText result [1] $self;
+  static action ExcelUpload parameter ZStoreAck_UploadParam result [0..*] $self;
+  validation ValidateActualQty on save { create; update; }
+  determination SetHeaderTextOnSave on save { create; update; }
+}

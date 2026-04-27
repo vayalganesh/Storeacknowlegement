@@ -1,0 +1,8 @@
+@EndUserText.label: Store Acknowledgement Service Definition
+define service ZSD_StoreAcknowledgement
+{
+  expose ZC_StoreAcknowledgement as StoreAcknowledgement;
+  expose I_Plant as Plant;
+  expose I_Material as Material;
+  expose I_Supplier as Supplier;
+}

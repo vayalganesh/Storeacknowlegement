@@ -1,0 +1,44 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: { typeName: Store Acknowledgement, typeNamePlural: Store Acknowledgements, title: { type: #STANDARD, label: Material Document, value: MaterialDocument }, description: { type: #STANDARD, label: Description, value: MaterialDescription } }
+@UI.presentationVariant: [{ id: DEFAULT, text: Default, sortOrder: [{ by: MaterialDocument, direction: #ASC }], visualizations: [{ type: #AS_LINEITEM }] }]
+annotate view ZC_StoreAcknowledgement with
+{
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, label: Material Doc., importance: #HIGH }]
+  MaterialDocument;
+  @UI.lineItem: [{ position: 20, label: Year, importance: #LOW }]
+  MaterialDocumentYear;
+  @UI.lineItem: [{ position: 30, label: Item, importance: #LOW }]
+  MaterialDocumentItem;
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 40, label: Plant, importance: #HIGH }]
+  Plant;
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [{ position: 50, label: Material, importance: #HIGH }]
+  Material;
+  @UI.lineItem: [{ position: 60, label: Description, importance: #HIGH }]
+  MaterialDescription;
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [{ position: 70, label: Supplier, importance: #MEDIUM }]
+  Supplier;
+  @UI.lineItem: [{ position: 80, label: Purchase Order, importance: #HIGH }]
+  PurchaseOrder;
+  @UI.lineItem: [{ position: 90, label: PO Item, importance: #MEDIUM }]
+  PurchaseOrderItem;
+  @UI.lineItem: [{ position: 100, label: Receipt Qty, importance: #HIGH }]
+  ReceiptQuantity;
+  @UI.lineItem: [{ position: 110, label: UOM, importance: #MEDIUM }]
+  EntryUnit;
+  @UI.lineItem: [{ position: 120, label: Actual Receipt Qty, importance: #HIGH }]
+  ActualReceiptQuantity;
+  @UI.lineItem: [{ position: 130, label: Header Text, importance: #MEDIUM }]
+  MaterialDocumentHeaderText;
+  @UI.lineItem: [{ position: 140, label: Posting Date, importance: #LOW }]
+  PostingDate;
+  @UI.hidden: true
+  GoodsMovementType;
+  @UI.hidden: true
+  IsReversedGoodsMovement;
+  @UI.hidden: true
+  ReversedMaterialDocument;
+}

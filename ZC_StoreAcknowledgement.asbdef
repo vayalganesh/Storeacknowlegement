@@ -1,0 +1,10 @@
+projection;
+strict ( 2 );
+define behavior for ZC_StoreAcknowledgement alias StoreAck
+{
+  use update;
+  use action UpdateHeaderText;
+  use action ExcelUpload;
+  use validation ValidateActualQty;
+  use determination SetHeaderTextOnSave;
+}
